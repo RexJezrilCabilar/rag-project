@@ -1,0 +1,5 @@
+What is the name of the study? | FluSense: A Big Data Pipeline for Influenza Trend Monitoring and Forecasting
+Who took part in the study? | John Carlo L. Carcedo, Rex Jezril S. Cabilar
+What college does this belong to? | College of Information and Computing
+What is the usage of PostgreSQL/PostGIS? | Spatial data
+HDFS acts as the? | Data lake 
