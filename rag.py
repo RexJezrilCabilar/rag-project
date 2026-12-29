@@ -49,7 +49,9 @@ def chunk(text):
 
 
 def embed(texts, prefix):
-    return ollama.embed(model=MODEL, input=[prefix + t for t in texts])["embeddings"]
+    resp = ollama.embed(model=MODEL, input=[prefix + t for t in texts])
+    tokens = resp.get("prompt_eval_count") or 0
+    return resp["embeddings"], tokens
 
 
 def index():
