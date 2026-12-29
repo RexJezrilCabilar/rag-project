@@ -136,7 +136,8 @@ if __name__ == "__main__":
     if command == "index":
         index()
     elif command == "ask" and len(sys.argv) > 2:
-        for n, (distance, meta, text) in enumerate(search(" ".join(sys.argv[2:])), 1):
+        results, _ = search(" ".join(sys.argv[2:]))
+        for n, (distance, meta, text, chunk_id) in enumerate(results, 1):
             print(f"\n#{n}  distance {distance:.3f}  {meta['file']}, {meta['place']}\n{text[:500]}")
     elif command == "test":
         test()
