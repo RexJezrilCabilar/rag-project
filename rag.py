@@ -85,8 +85,19 @@ def index():
 
 def search(question):
     store = db.get_collection("docs", embedding_function=None)
-    found = store.query(query_embeddings=embed([question], "search_query: "), n_results=TOP_K)
-    return list(zip(found["distances"][0], found["metadatas"][0], found["documents"][0]))
+    query_vecs, embed_tokens = embed([question], "search_query: ")
+    found = store.query(
+        query_embeddings=query_vecs, 
+        n_results=TOP_K,
+        include=["distances", "metadatas", "documents"] # ids are returned automatically
+    )
+    items = list(zip(
+        found["distances"][0], 
+        found["metadatas"][0], 
+        found["documents"][0],
+        found["ids"][0],
+    ))
+    return items, embed_tokens
 
 
 def tidy(text):
