@@ -163,5 +163,5 @@ if __name__ == "__main__":
     if len(sys.argv) > 1:
         show(" ".join(sys.argv[1:]))
     else:
-        show("What is the main topic of this document?")
-        show("How much are plane tickets to Tokyo?")
+        show("What is the usage of PostgreSQL/PostGIS?")
+        show("HDFS acts as the?")
