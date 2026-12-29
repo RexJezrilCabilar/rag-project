@@ -116,7 +116,7 @@ def test():
         if "|" not in line:
             continue
         question, phrase = (part.strip() for part in line.split("|", 1))
-        results = search(question)
+        results, _ = search(question)
         best = f"best distance {results[0][0]:.3f}"
         if not phrase:
             print(f"NO ANSWER  {best}  {question}")
