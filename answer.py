@@ -103,7 +103,7 @@ def answer(question):
     )
 
     chat_in = reply.get("prompt_eval_count") or 0
-    chat_out = reply.get("completion_eval_count") or 0
+    chat_out = reply.get("eval_count") or 0
     chat_cost = cost_usd(CHAT_MODEL, chat_in, chat_out)
 
     tokens["chat_input"] = chat_in
