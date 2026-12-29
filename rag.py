@@ -75,8 +75,13 @@ def index():
                                  configuration={"hnsw": {"space": "cosine"}})
     ids = [f"chunk-{n}" for n in range(len(texts))]
     for i in range(0, len(texts), 32):
-        store.add(ids=ids[i:i + 32], documents=texts[i:i + 32], metadatas=metas[i:i + 32],
-                  embeddings=embed(texts[i:i + 32], "search_document: "))
+        vecs, _ = embed(texts[i:i + 32], "search_document: ")
+        store.add(
+            ids=ids[i:i + 32], 
+            documents=texts[i:i + 32], 
+            metadatas=metas[i:i + 32],
+            embeddings=vecs
+        )
 
     print(f"Stored {len(texts)} chunks. Three samples to check by eye:")
     for n in sorted({0, len(texts) // 2, len(texts) - 1}):
