@@ -22,8 +22,8 @@ Follow these rules:
 def cost_usd(model, input_tokens, output_tokens):
     rates = PRICES_PER_M.get(model, {"input": 0.0, "output": 0.0})
     return (
-        (input_tokens / 1000) * rates["input"]
-        + (output_tokens / 1000) * rates["output"]
+        (input_tokens / 1_000_000) * rates["input"]
+        + (output_tokens / 1_000_000) * rates["output"]
     )
 
 # Gathers the context that will be used for the prompt
