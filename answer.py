@@ -4,7 +4,7 @@ import ollama
 from rag import MODEL as EMBED_MODEL, search
 
 CUTOFF = 2
-CHAT_MODEL = "qwen3.5.2b"
+CHAT_MODEL = "qwen3.5:2b"
 REFUSAL = "I can't find that in the documents."
 
 # USD per 1,000,000 tokens (0.0 for local Ollama; set rates if proxying/pricing)
